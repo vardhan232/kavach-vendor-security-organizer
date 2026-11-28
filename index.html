@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Kavach Vendor Security Organizer — vendors.kavachcybersolutions.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f1; --card:#ffffff; --card2:#eef2ee; --ink:#13221f; --muted:#5b6b66; --line:#dde3dd;
+  --teal:#0d4f4a; --teal2:#0a3d3a; --teal-soft:#e2efec; --amber:#b7790d; --amber-soft:#fef3d9;
+  --red:#b42318; --red-soft:#fdecea; --green:#14743c; --green-soft:#e6f4ea; --blue:#175cd3; --blue-soft:#eaf1fe;
+  --shadow:0 10px 30px rgba(13,79,74,.08); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1715; --card:#15231f; --card2:#1a2b27; --ink:#e8efec; --muted:#9db0a9; --line:#273a35; --teal:#3db8a8; --teal2:#0f2c29; --teal-soft:#173a35; --amber-soft:#3a2d0f; --red-soft:#3d1a16; --green-soft:#143324; --blue-soft:#16294d; --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--teal)} button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+.hero{background:linear-gradient(180deg,#0b3f3b,#0d4f4a);color:#fff;margin:0 -18px;padding:28px 18px 26px}
+@media(min-width:700px){.hero{border-radius:0 0 28px 28px;padding:34px 34px 30px;margin:0}}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.brand{display:flex;gap:14px;align-items:center}
+.shield{width:52px;height:52px;border-radius:14px;background:#fff;color:#0d4f4a;display:grid;place-items:center;font-size:26px;flex:none}
+.brand small{letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.85;font-size:.72rem}
+.brand strong{display:block;font-size:1rem}
+.hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);line-height:.95;margin:22px 0 10px;max-width:720px;letter-spacing:-.02em}
+.hero p.lead{font-size:1.08rem;max-width:640px;opacity:.92;margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:6px 10px;border-radius:999px;font-size:.82rem;font-weight:700}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:.92rem}
+.btn:hover{filter:brightness(.98)} .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.white{background:#fff;color:#0d4f4a;border-color:#fff} .btn.ghostlight{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.small{padding:7px 11px;font-size:.85rem} .btn.danger{color:var(--red);border-color:#f0c9c5}
+.demo-bar{margin-top:18px;background:var(--amber-soft);border:1px solid #ead9a8;color:var(--ink);border-radius:14px;padding:12px 14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+@media(min-width:800px){.stats{grid-template-columns:repeat(5,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.stat b{font-family:IBM Plex Mono,monospace;font-size:2rem;line-height:1;display:block}
+.stat span{color:var(--muted);font-weight:700;font-size:.88rem;display:block;margin-top:6px}
+.stat em{font-style:normal;font-size:.82rem;color:var(--muted);display:block;margin-top:4px}
+.grid2{display:grid;gap:16px} @media(min-width:960px){.grid2{grid-template-columns:1.55fr .95fr;align-items:start}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-top:16px}
+.panel h2{margin:0 0 6px;font-size:1.25rem;letter-spacing:-.02em} .panel h3{margin:0 0 8px}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.attn{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;justify-content:space-between}
+.attn:first-of-type{border-top:0} .attn strong{display:block}
+.tag{display:inline-flex;padding:3px 8px;border-radius:999px;font-size:.75rem;font-weight:800;white-space:nowrap}
+.tag.high{background:var(--red-soft);color:var(--red)} .tag.med{background:var(--amber-soft);color:var(--amber)} .tag.low{background:var(--green-soft);color:var(--green)}
+.tag.blue{background:var(--blue-soft);color:var(--blue)} .tag.grey{background:var(--card2);color:var(--muted)} .tag.teal{background:var(--teal-soft);color:var(--teal)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.toolbar input,.toolbar select{flex:1;min-width:160px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cards{display:grid;gap:14px} @media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.vcard{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card);cursor:pointer;text-align:left;width:100%}
+.vcard:hover{border-color:var(--teal)} .vcard.selected{outline:2px solid var(--teal)}
+.vcard h3{margin:0;font-size:1.05rem} .vcard p{margin:4px 0;color:var(--muted);font-size:.92rem}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;font-size:.86rem}
+.meta div{background:var(--card2);border-radius:10px;padding:8px} .meta span{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.explain{display:grid;gap:12px} @media(min-width:700px){.explain{grid-template-columns:1fr 1fr}}
+.explain div{border-radius:14px;padding:14px;background:var(--teal-soft)} .explain div:last-child{background:var(--amber-soft)}
+.detail-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer} .tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.kv{display:grid;gap:10px} @media(min-width:700px){.kv{grid-template-columns:1fr 1fr}}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:10px 12px} .kv span{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.qrow{border-top:1px solid var(--line);padding:14px 0} .qrow:first-child{border-top:0}
+.qrow label{font-weight:800;display:block;margin-bottom:6px}
+.qcontrols{display:grid;gap:8px} @media(min-width:760px){.qcontrols{grid-template-columns:190px 1fr}}
+select,input[type="text"],input[type="date"],input[type="url"],textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink)}
+textarea{min-height:74px}
+.task{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.task.done{opacity:.68} .task.done strong{text-decoration:line-through}
+.check{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;cursor:pointer;color:var(--ink)}
+.check:first-child{border-top:0}
+.checkmark{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-weight:900;color:#fff}
+.check.done .checkmark{background:var(--teal);border-color:var(--teal)} .check.done span.txt{text-decoration:line-through;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:start center;overflow:auto;padding:16px;z-index:50}
+.modal.open{display:grid}
+.sheet{background:var(--card);border-radius:20px;max-width:760px;width:100%;padding:20px;margin:20px 0}
+.formgrid{display:grid;gap:12px} @media(min-width:700px){.formgrid{grid-template-columns:1fr 1fr} .full{grid-column:1/-1}}
+label.f{font-weight:700;font-size:.9rem;display:block} label.f span{display:block;margin-bottom:5px}
+.progress{height:9px;background:var(--card2);border-radius:999px;overflow:hidden} .progress i{display:block;height:100%;background:var(--teal)}
+footer{margin-top:26px;color:var(--muted);font-size:.9rem}
+.hosting{background:var(--card);border:1px dashed var(--teal);border-radius:var(--radius);padding:18px;margin-top:16px}
+.hosting ol{margin:8px 0 0;padding-left:20px} code{font-family:IBM Plex Mono,monospace;font-size:.88em;background:var(--card2);padding:2px 6px;border-radius:6px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#13221f;color:#fff;padding:11px 16px;border-radius:999px;display:none;z-index:80;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.show{display:block}
+@media(max-width:560px){.meta{grid-template-columns:1fr} .hero h1{font-size:2.15rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand"><div class="shield" aria-hidden="true">🛡️</div><div><small>Kavach Cyber Solutions</small><strong>Vendor Security Organizer</strong></div></div>
+      <span class="pill">● Demonstration · Fictional salon data</span>
+    </div>
+    <h1>Know who has access to your business, and track what needs reviewing.</h1>
+    <p class="lead">A simple register for outside providers — booking, payments, IT, web, and accounting — connecting each vendor to its access, its review, and its next action.</p>
+    <div class="hero-actions">
+      <button class="btn white" onclick="openVendorModal()">+ Add a vendor</button>
+      <button class="btn ghostlight" onclick="document.getElementById('vendors').scrollIntoView({behavior:'smooth'})">View vendor directory ↓</button>
+      <button class="btn ghostlight" onclick="exportCSV('vendors')">Export register (CSV)</button>
+    </div>
+    <p class="small" style="opacity:.85;margin:14px 0 0">Planned address: <code style="background:rgba(255,255,255,.15);color:#fff">vendors.kavachcybersolutions.com</code> · Never store vendor passwords or access tokens in this organizer.</p>
+  </header>
+
+  <div class="demo-bar" role="note">
+    <span><strong>Fictional demo:</strong> “Glow &amp; Co. Salon” and all vendors below are invented examples for walkthroughs. Your edits save in <strong>this browser only</strong> (localStorage) — there is no account or server in this standalone version.</span>
+    <button class="btn small" onclick="resetDemo()">Reset demo data</button>
+  </div>
+
+  <section class="stats" id="stats" aria-label="Dashboard counts"></section>
+
+  <div class="grid2">
+    <section class="panel" style="margin-top:0">
+      <h2>Needs attention</h2>
+      <p class="muted small" style="margin-top:0">One next action per vendor, in priority order. Overdue reviews and unfinished offboarding come first.</p>
+      <div id="attention"></div>
+    </section>
+    <section class="panel" style="margin-top:0">
+      <h2>Exposure is not a safety score</h2>
+      <p class="muted small" style="margin-top:0">These two ideas are kept separate on purpose.</p>
+      <div class="explain">
+        <div><strong>Business exposure</strong><p class="small" style="margin:6px 0 0">How much access the vendor has, and how dependent the business is on it. High exposure means “pay attention,” not “insecure.”</p></div>
+        <div><strong>Review status</strong><p class="small" style="margin:6px 0 0">Whether the relevant questions and evidence have actually been reviewed. “Unknown” means unknown — not failed.</p></div>
+      </div>
+      <p class="small muted">Example: an IT contractor can be <strong style="color:var(--ink)">High exposure</strong> (administrator access) and <strong style="color:var(--ink)">Incomplete</strong> (MFA not yet confirmed). The next action is simply: confirm MFA.</p>
+    </section>
+  </div>
+
+  <section class="panel" id="vendors">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div><h2>Vendor directory</h2><p class="muted small" style="margin:0">Select any vendor to review its questionnaire and offboarding checklist.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" onclick="exportCSV('vendors')">Export vendors CSV</button><button class="btn small primary" onclick="openVendorModal()">+ Add vendor</button></div>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Search vendor, service, or system…" oninput="renderVendors()" aria-label="Search vendors">
+      <select id="filterStatus" onchange="renderVendors()" aria-label="Filter by relationship status"><option value="">All relationship statuses</option><option>Active</option><option>Under review</option><option>Ended</option></select>
+      <select id="filterExposure" onchange="renderVendors()" aria-label="Filter by exposure"><option value="">All exposures</option><option>High</option><option>Medium</option><option>Low</option></select>
+    </div>
+    <div class="cards" id="vendorCards"></div>
+    <div id="detail"></div>
+  </section>
+
+  <section class="panel" id="tasksPanel">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div><h2>Follow-up tasks &amp; reminders</h2><p class="muted small" style="margin:0">Every task has an owner, a due date, a status, and a note or link.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" onclick="exportCSV('tasks')">Export tasks CSV</button><button class="btn small primary" onclick="openTaskModal()">+ Add task</button></div>
+    </div>
+    <div id="taskList"></div>
+  </section>
+
+  <section class="hosting">
+    <h2 style="margin:0 0 4px;font-size:1.15rem">Hosting this file on your subdomain</h2>
+    <p class="small muted" style="margin:0">This page is a single standalone file, built the same way as the other Kavach tools so it can live at <strong>vendors.kavachcybersolutions.com</strong>.</p>
+    <ol class="small">
+      <li>Upload this <code>index.html</code> to your host (the same host you use for <code>osint</code> and <code>scan</code> — for example Vercel, Netlify, or your web hosting).</li>
+      <li>In that host, add the custom domain <code>vendors.kavachcybersolutions.com</code> to the project.</li>
+      <li>In your DNS for <code>kavachcybersolutions.com</code>, add the CNAME record the host gives you for <code>vendors</code>.</li>
+      <li>Wait for HTTPS to activate, then open the subdomain and test adding a vendor — it should still be there after a reload.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p><strong>What this organizer does not do:</strong> it does not scan vendors, prove a vendor is secure, or establish HIPAA or any other compliance. It does not generate AI vendor scores, collect sensitive documents, integrate with third-party accounts, provide a vendor-facing portal, or continuously monitor anyone. It is an organizer — a place to record access, reviews, and follow-ups.</p>
+    <p>Questions in the review are informed by NIST small-business guidance on documenting suppliers, their access to systems and data, and what happens when a relationship ends. They are not an official NIST certification questionnaire.</p>
+    <p>Kavach Cyber Solutions · West Haven, CT · Demo data is fictional. Clear it any time with “Reset demo data” above, or by clearing this site's browser storage.</p>
+  </footer>
+</div>
+
+<!-- Vendor modal -->
+<div class="modal" id="vendorModal" role="dialog" aria-modal="true" aria-label="Vendor form"><div class="sheet">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="vendorModalTitle" style="margin:0">Add vendor</h2><button class="btn small" onclick="closeModal('vendorModal')">Close ✕</button></div>
+  <form onsubmit="saveVendor(event)"><input type="hidden" id="v_id">
+    <div class="formgrid" style="margin-top:14px">
+      <label class="f"><span>Vendor name *</span><input id="v_name" required type="text" placeholder="e.g. Example IT Services"></label>
+      <label class="f"><span>Service provided *</span><input id="v_service" required type="text" placeholder="e.g. Booking platform"></label>
+      <label class="f"><span>Business owner responsible</span><input id="v_owner" type="text" placeholder="e.g. Salon manager"></label>
+      <label class="f"><span>Vendor contact</span><input id="v_contact" type="text" placeholder="Support email and phone"></label>
+      <label class="f full"><span>Systems accessed</span><input id="v_systems" type="text" placeholder="e.g. Office laptop, business email admin"></label>
+      <label class="f full"><span>Information handled</span><input id="v_info" type="text" placeholder="e.g. Customer contact details, appointment history"></label>
+      <label class="f"><span>Access level</span><select id="v_access"><option>Administrator</option><option>Elevated</option><option selected>Standard</option><option>Limited / view-only</option><option>None</option></select></label>
+      <label class="f"><span>How dependent is the business?</span><select id="v_dep"><option>Essential — business stops without it</option><option selected>Important</option><option>Optional / easy to replace</option></select></label>
+      <label class="f"><span>Relationship status</span><select id="v_status"><option>Active</option><option>Under review</option><option>Ended</option></select></label>
+      <label class="f"><span>Next action (one clear step)</span><input id="v_next" type="text" placeholder="e.g. Confirm MFA"></label>
+      <label class="f"><span>Contract renewal date</span><input id="v_renewal" type="date"></label>
+      <label class="f"><span>Next security review date</span><input id="v_review" type="date"></label>
+    </div>
+    <p class="small muted">Do not enter passwords, recovery codes, or access tokens here.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" type="submit">Save vendor</button><button class="btn" type="button" onclick="closeModal('vendorModal')">Cancel</button></div>
+  </form>
+</div></div>
+
+<!-- Task modal -->
+<div class="modal" id="taskModal" role="dialog" aria-modal="true" aria-label="Task form"><div class="sheet">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="taskModalTitle" style="margin:0">Add task</h2><button class="btn small" onclick="closeModal('taskModal')">Close ✕</button></div>
+  <form onsubmit="saveTask(event)"><input type="hidden" id="t_id">
+    <div class="formgrid" style="margin-top:14px">
+      <label class="f full"><span>Task *</span><input id="t_title" required type="text" placeholder="e.g. Confirm MFA with the IT contractor"></label>
+      <label class="f"><span>Vendor</span><select id="t_vendor"></select></label>
+      <label class="f"><span>Owner</span><input id="t_owner" type="text" placeholder="e.g. Salon manager"></label>
+      <label class="f"><span>Due date</span><input id="t_due" type="date"></label>
+      <label class="f"><span>Status</span><select id="t_status"><option>Open</option><option>In progress</option><option>Done</option></select></label>
+      <label class="f full"><span>Supporting note or link</span><input id="t_note" type="text" placeholder="Note, or a link to the vendor's public security page"></label>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" type="submit">Save task</button><button class="btn" type="button" onclick="closeModal('taskModal')">Cancel</button></div>
+  </form>
+</div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var KEY='kavach-vendor-organizer-subdomain-v1';
+var QUESTIONS=[
+ 'What business information do you access, store, or process?',
+ 'Do you require multi-factor authentication (MFA) for accounts used to access our systems?',
+ 'Who on your team can access our information?',
+ 'How is access removed when your staff leave or change roles?',
+ 'How will you notify us of a security incident affecting our information?',
+ 'Do you use subcontractors to deliver this service?',
+ 'What backup or recovery arrangements apply to our information?',
+ 'How can we export our information if we need it?',
+ 'What happens to our data when the contract ends?',
+ 'What security documentation can you share with us?'
+];
+var OFFBOARDING=['Remove accounts and remote access','Change any shared credentials the vendor knew','Export and return our data','Confirm data-deletion arrangements','Remove integrations and API access','Return any equipment','Record final confirmation and keep it on file'];
+var TODAY='2026-11-06';
+function uid(){return 'id-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)}
+function blankAnswers(){var o={};QUESTIONS.forEach(function(_,i){o[i]={status:'Unknown',note:''}});return o}
+function mkAnswers(spec){var o=blankAnswers();Object.keys(spec||{}).forEach(function(k){o[k]=spec[k]});return o}
+function seed(){
+ return {
+  business:'Glow & Co. Salon (fictional)',
+  vendors:[
+   {id:'v-it',name:'NorthConnect IT Support',service:'IT contractor — computer maintenance & remote support',owner:'Salon owner',contact:'support@northconnect.example · (555) 014-2200',systems:'Office laptop, point-of-sale PC, business email administration',info:'Customer contact details, staff accounts, business email',access:'Administrator',dependence:'Essential — business stops without it',status:'Active',renewal:'2026-12-01',review:'2026-10-15',next:'Confirm MFA for remote access',answers:mkAnswers({0:{status:'Confirmed',note:'Confirmed scope: support access only.'},1:{status:'Unknown',note:'Asked 28 Oct — awaiting reply.'},3:{status:'Concern',note:'Removal process described verbally, not in writing.'},4:{status:'Unknown',note:'No written notification commitment yet.'}}),offboarding:[false,false,false,false,false,false,false]},
+   {id:'v-book',name:'GlowBook',service:'Booking platform',owner:'Salon manager',contact:'help@glowbook.example',systems:'Online booking page, salon calendar',info:'Customer names, phone numbers, appointment history',access:'Standard',dependence:'Essential — business stops without it',status:'Active',renewal:'2027-01-15',review:'2026-12-10',next:'Review the agreement before renewal',answers:mkAnswers({0:{status:'Confirmed',note:'Stores customer contact + booking data.'},1:{status:'Confirmed',note:'MFA enabled on salon admin account.'},2:{status:'Confirmed',note:'Manager + 2 stylists have logins.'},5:{status:'Confirmed',note:'Subprocessors listed on their trust page.'},7:{status:'Confirmed',note:'CSV export tested in October.'},9:{status:'Confirmed',note:'Public security page linked in task.'}}),offboarding:[false,false,false,false,false,false,false]},
+   {id:'v-pay',name:'PayLane',service:'Payment provider (card payments)',owner:'Salon owner',contact:'support@paylane.example',systems:'Card reader, payments dashboard',info:'Payment transactions — card data handled by PayLane, not the salon',access:'Standard',dependence:'Essential — business stops without it',status:'Active',renewal:'2027-03-01',review:'2026-11-20',next:'Review PayLane security documentation',answers:mkAnswers({0:{status:'Confirmed',note:'Salon never stores card numbers.'},1:{status:'Confirmed',note:'MFA on dashboard confirmed.'},6:{status:'Confirmed',note:'Provider handles processing continuity.'},9:{status:'Unknown',note:'Documentation link saved, not yet read.'}}),offboarding:[false,false,false,false,false,false,false]},
+   {id:'v-web',name:'StudioWeb Creations',service:'Website developer',owner:'Salon manager',contact:'hello@studioweb.example',systems:'Website admin, hosting account (access should now be removed)',info:'Website content, contact-form enquiries',access:'Administrator',dependence:'Optional / easy to replace',status:'Ended',renewal:'',review:'2026-09-01',next:'Confirm the website developer no longer has access',answers:mkAnswers({0:{status:'Confirmed',note:'Had full website admin during build.'},8:{status:'Concern',note:'No written confirmation that copies were deleted.'}}),offboarding:[false,true,false,false,false,true,false]},
+   {id:'v-acct',name:'Harbor & Ledger',service:'Accountant',owner:'Salon owner',contact:'team@harborledger.example',systems:'Accounting software (accountant login)',info:'Sales records, payroll summaries, tax documents',access:'Elevated',dependence:'Important',status:'Under review',renewal:'2027-04-30',review:'2026-11-28',next:'Ask how access is removed when their staff leave',answers:mkAnswers({0:{status:'Confirmed',note:'Finance and payroll summaries only.'},1:{status:'Confirmed',note:'MFA required by their firm policy.'},2:{status:'Unknown',note:'Named users not yet listed.'},3:{status:'Unknown',note:'Question sent with review pack.'}}),offboarding:[false,false,false,false,false,false,false]}
+  ],
+  tasks:[
+   {id:'t1',title:'Confirm MFA with the IT contractor',vendorId:'v-it',owner:'Salon owner',due:'2026-10-30',status:'Open',note:'NorthConnect replied they use MFA internally — ask for confirmation for the account that accesses the salon.'},
+   {id:'t2',title:"Review the payment provider's security documentation",vendorId:'v-pay',owner:'Salon owner',due:'2026-11-20',status:'Open',note:'PayLane public security page — link saved by the manager.'},
+   {id:'t3',title:'Confirm the website developer no longer has access',vendorId:'v-web',owner:'Salon manager',due:'2026-11-09',status:'In progress',note:'Hosting password changed. Still need website-admin removal confirmed in writing.'},
+   {id:'t4',title:'Update the emergency support contact',vendorId:'v-it',owner:'Salon manager',due:'2026-11-25',status:'Open',note:'NorthConnect still lists the previous manager as first contact.'},
+   {id:'t5',title:'Review the agreement before renewal',vendorId:'v-book',owner:'Salon owner',due:'2026-12-20',status:'Open',note:'GlowBook renews 15 Jan 2027 — check data-export and end-of-contract terms first.'},
+   {id:'t6',title:'Test the booking-data export',vendorId:'v-book',owner:'Salon manager',due:'2026-10-18',status:'Done',note:'CSV export worked — customer list and appointments downloaded.'}
+  ],
+  selected:'v-it', detailTab:'review'
+ };
+}
+var state;
+try{ var raw=localStorage.getItem(KEY); state=raw?JSON.parse(raw):seed(); if(!state.vendors) state=seed(); }catch(e){ state=seed(); }
+if(!state.selected) state.selected=state.vendors[0]?state.vendors[0].id:null;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){} }
+save();
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtDate(d){ if(!d) return 'Not set'; var p=d.split('-'); var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return (+p[2])+' '+months[(+p[1])-1]+' '+p[0]; }
+function exposure(v){ var a={'Administrator':3,'Elevated':2,'Standard':2,'Limited / view-only':1,'None':0}[v.access]||1; var d=v.dependence&&v.dependence.indexOf('Essential')===0?3:(v.dependence&&v.dependence.indexOf('Important')===0?2:1); var s=a+d; return s>=5?'High':(s>=3?'Medium':'Low'); }
+function reviewInfo(v){
+ if(v.status==='Ended'){ var done=(v.offboarding||[]).filter(Boolean).length; return {label: done===OFFBOARDING.length?'Offboarding complete':'Offboarding', done:done, total:OFFBOARDING.length}; }
+ var vals=QUESTIONS.map(function(_,i){return (v.answers&&v.answers[i]&&v.answers[i].status)||'Unknown'});
+ var reviewed=vals.filter(function(x){return x==='Confirmed'||x==='Not applicable'}).length;
+ var concerns=vals.filter(function(x){return x==='Concern'}).length;
+ var unknown=vals.filter(function(x){return x==='Unknown'}).length;
+ var label= reviewed===10?'Reviewed':(concerns>0?'Needs follow-up':(reviewed===0?'Not started':'Incomplete'));
+ return {label:label,reviewed:reviewed,concerns:concerns,unknown:unknown,total:10};
+}
+function isOverdue(v){ return v.status!=='Ended' && v.review && v.review < TODAY; }
+function offboardingPending(v){ return v.status==='Ended' && (v.offboarding||[]).some(function(x){return !x}); }
+function nextAction(v){
+ if(offboardingPending(v)) return 'Finish offboarding: '+ (OFFBOARDING[(v.offboarding||[]).findIndex(function(x){return !x})]||'confirm removal');
+ if(isOverdue(v)) return 'Complete the overdue security review (was due '+fmtDate(v.review)+')';
+ var info=reviewInfo(v);
+ if(info.concerns>0) return 'Follow up on '+info.concerns+' concern'+(info.concerns>1?'s':'')+' in the review';
+ if(v.next) return v.next;
+ if(info.unknown>0) return 'Answer '+info.unknown+' unknown review question'+(info.unknown>1?'s':'');
+ return 'No action currently — recheck at renewal';
+}
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},2600); }
+
+function renderStats(){
+ var active=state.vendors.filter(function(v){return v.status==='Active'}).length;
+ var underReview=state.vendors.filter(function(v){return v.status==='Under review'}).length;
+ var ended=state.vendors.filter(function(v){return v.status==='Ended'}).length;
+ var admin=state.vendors.filter(function(v){return v.access==='Administrator'&&v.status!=='Ended'}).length;
+ var adminEnded=state.vendors.filter(function(v){return v.access==='Administrator'&&v.status==='Ended'}).length;
+ var overdue=state.vendors.filter(isOverdue).length;
+ var open=state.tasks.filter(function(t){return t.status!=='Done'}).length;
+ var off=state.vendors.filter(offboardingPending).length;
+ var items=[[active,'Active vendors','Status = Active only · plus '+underReview+' under review, '+ended+' ended'],[admin,'With administrator access','Current vendors only · plus '+adminEnded+' in an ended record'],[overdue,'Reviews overdue','Past their next security review date'],[open,'Open follow-up tasks','Not yet marked done'],[off,'Awaiting offboarding confirmation','Relationship ended, checklist unfinished']];
+ document.getElementById('stats').innerHTML=items.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span><em>'+x[2]+'</em></div>'}).join('');
+}
+function renderAttention(){
+ var list=state.vendors.map(function(v){return {v:v,action:nextAction(v),urgent:offboardingPending(v)||isOverdue(v)}}).filter(function(x){return x.action.indexOf('No action')!==0});
+ list.sort(function(a,b){return (b.urgent-a.urgent)});
+ if(!list.length){document.getElementById('attention').innerHTML='<div class="empty">Nothing needs attention right now.</div>';return}
+ document.getElementById('attention').innerHTML=list.map(function(x){var e=exposure(x.v);return '<div class="attn"><div><strong>'+esc(x.v.name)+' <span class="tag '+(e==='High'?'high':e==='Medium'?'med':'low')+'">'+e+' exposure</span></strong><span class="small muted">Next action: '+esc(x.action)+'</span></div><button class="btn small" onclick="selectVendor(\''+x.v.id+'\')">Open →</button></div>'}).join('');
+}
+function renderVendors(){
+ var q=(document.getElementById('search').value||'').toLowerCase(); var fs=document.getElementById('filterStatus').value; var fe=document.getElementById('filterExposure').value;
+ var list=state.vendors.filter(function(v){ var hay=(v.name+' '+v.service+' '+v.systems+' '+v.info).toLowerCase(); return (!q||hay.indexOf(q)>-1)&&(!fs||v.status===fs)&&(!fe||exposure(v)===fe); });
+ var el=document.getElementById('vendorCards');
+ if(!list.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">No vendors match. Try clearing the search, or add a new vendor.</div>'}
+ else el.innerHTML=list.map(function(v){var e=exposure(v);var r=reviewInfo(v);return '<button class="vcard '+(state.selected===v.id?'selected':'')+'" onclick="selectVendor(\''+v.id+'\')"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>'+esc(v.name)+'</h3><span class="tag grey">'+esc(v.status)+'</span></div><p>'+esc(v.service)+'</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span class="tag '+(e==='High'?'high':e==='Medium'?'med':'low')+'">Exposure: '+e+'</span><span class="tag '+(r.label==='Reviewed'?'low':r.label==='Needs follow-up'?'high':'blue')+'">Review: '+r.label+'</span>'+(isOverdue(v)?'<span class="tag high">Review overdue</span>':'')+'</div><div class="meta"><div><span>Access level</span>'+esc(v.access)+'</div><div><span>Next review</span>'+fmtDate(v.review)+'</div><div><span>Systems accessed</span>'+esc(v.systems||'—')+'</div><div><span>Information handled</span>'+esc(v.info||'—')+'</div></div><p style="margin-top:10px"><strong style="color:var(--ink)">Next:</strong> '+esc(nextAction(v))+'</p></button>'}).join('');
+ renderDetail();
+}
+function selectVendor(id){ state.selected=id; state.detailTab=state.detailTab||'review'; save(); renderVendors(); renderAttention(); setTimeout(function(){var d=document.getElementById('detail'); if(d) d.scrollIntoView({behavior:'smooth',block:'nearest'})},50); }
+function setTab(t){ state.detailTab=t; save(); renderDetail(); }
+function renderDetail(){
+ var el=document.getElementById('detail'); var v=state.vendors.find(function(x){return x.id===state.selected});
+ if(!v){el.innerHTML='';return}
+ var e=exposure(v); var r=reviewInfo(v); var tab=state.detailTab||'review';
+ var head='<div style="border-top:2px solid var(--line);margin-top:20px;padding-top:18px"><div class="detail-head"><div><h3 style="font-size:1.35rem">'+esc(v.name)+'</h3><p class="muted" style="margin:2px 0">'+esc(v.service)+' · Owner: '+esc(v.owner||'Not set')+' · Contact: '+esc(v.contact||'Not set')+'</p><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag '+(e==='High'?'high':e==='Medium'?'med':'low')+'">Exposure: '+e+'</span><span class="tag blue">Review: '+r.label+'</span><span class="tag grey">'+esc(v.status)+'</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" onclick="openVendorModal(\''+v.id+'\')">Edit details</button><button class="btn small danger" onclick="deleteVendor(\''+v.id+'\')">Delete</button></div></div>';
+ var tabs='<div class="tabs"><button class="tab '+(tab==='details'?'on':'')+'" onclick="setTab(\'details\')">Details</button><button class="tab '+(tab==='review'?'on':'')+'" onclick="setTab(\'review\')">Security review · 10 questions</button><button class="tab '+(tab==='off'?'on':'')+'" onclick="setTab(\'off\')">Offboarding checklist</button></div>';
+ var body='';
+ if(tab==='details'){
+   body='<div class="kv">'+[['Service provided',v.service],['Business owner responsible',v.owner],['Vendor contact',v.contact],['Systems accessed',v.systems],['Information handled',v.info],['Access level',v.access],['Business dependence',v.dependence],['Relationship status',v.status],['Contract renewal',fmtDate(v.renewal)],['Next security review',fmtDate(v.review)],['Next action',v.next]].map(function(x){return '<div><span>'+x[0]+'</span>'+esc(x[1]||'Not set')+'</div>'}).join('')+'</div><p class="small muted">Exposure is worked out from access level + dependence: <strong style="color:var(--ink)">'+e+'</strong>. It describes how much is at stake if this relationship has a problem — it is not a judgement of how secure '+esc(v.name)+' is.</p>';
+ }
+ if(tab==='review'){
+   var pct=r.total?Math.round(((r.reviewed||0)/10)*100):0;
+   if(v.status==='Ended') pct=Math.round((r.done/r.total)*100);
+   body='<p class="small muted" style="margin-top:0">Mark each answer honestly. <strong style="color:var(--ink)">Unknown means unknown, not failed</strong> — it simply becomes a follow-up. “Concern” flags something to chase, not a failing grade.</p><div class="progress" aria-hidden="true"><i style="width:'+(v.status==='Ended'?pct:Math.round(((r.reviewed||0)+(r.concerns||0))/10*100))+'%"></i></div><p class="small"><strong>'+(v.status==='Ended'?r.done+' of '+r.total+' offboarding steps done':(r.reviewed||0)+' confirmed / not applicable · '+(r.unknown||0)+' unknown · '+(r.concerns||0)+' concern'+((r.concerns||0)===1?'':'s'))+'</strong></p>'
+   + QUESTIONS.map(function(q,i){var a=(v.answers&&v.answers[i])||{status:'Unknown',note:''};return '<div class="qrow"><label>'+(i+1)+'. '+esc(q)+'</label><div class="qcontrols"><select onchange="updateAnswer(\''+v.id+'\','+i+',\'status\',this.value)" aria-label="Answer for question '+(i+1)+'">'+['Confirmed','Concern','Not applicable','Unknown'].map(function(s){return '<option '+(a.status===s?'selected':'')+'>'+s+'</option>'}).join('')+'</select><input type="text" value="'+esc(a.note)+'" placeholder="Note — what was checked, or what to ask next" onchange="updateAnswer(\''+v.id+'\','+i+',\'note\',this.value)"></div></div>'}).join('');
+ }
+ if(tab==='off'){
+   var done=(v.offboarding||[]).filter(Boolean).length;
+   body='<p class="small muted" style="margin-top:0">Use this when a relationship ends — or to check an ended relationship, like the website developer in this demo. Tap a step to mark it done or not done.</p><p class="small"><strong>'+done+' of '+OFFBOARDING.length+' steps complete</strong>'+(v.status!=='Ended'?' · This vendor is currently marked '+esc(v.status)+', so this is preparation, not an active offboarding.':'')+'</p><div>'
+   + OFFBOARDING.map(function(step,i){var d=v.offboarding&&v.offboarding[i];return '<button class="check '+(d?'done':'')+'" onclick="toggleOff(\''+v.id+'\','+i+')"><span class="checkmark">'+(d?'✓':'')+'</span><span class="txt"><strong>Step '+(i+1)+': '+esc(step)+'</strong><br><span class="small muted">'+(d?'Marked done — tap to undo':'Not yet confirmed')+'</span></span></button>'}).join('')+'</div>';
+ }
+ el.innerHTML=head+tabs+body+'</div>';
+}
+function updateAnswer(id,idx,field,val){ var v=state.vendors.find(function(x){return x.id===id}); if(!v.answers)v.answers=blankAnswers(); if(!v.answers[idx])v.answers[idx]={status:'Unknown',note:''}; v.answers[idx][field]=val; save(); renderStats(); renderAttention(); renderVendors(); toast('Review saved in this browser'); }
+function toggleOff(id,i){ var v=state.vendors.find(function(x){return x.id===id}); if(!v.offboarding)v.offboarding=OFFBOARDING.map(function(){return false}); v.offboarding[i]=!v.offboarding[i]; save(); renderStats(); renderAttention(); renderVendors(); }
+function renderTasks(){
+ var el=document.getElementById('taskList');
+ if(!state.tasks.length){el.innerHTML='<div class="empty">No tasks yet. Add one — for example, “Confirm MFA with the IT contractor.”</div>';return}
+ var sorted=state.tasks.slice().sort(function(a,b){return (a.status==='Done')-(b.status==='Done') || String(a.due).localeCompare(String(b.due))});
+ el.innerHTML=sorted.map(function(t){var v=state.vendors.find(function(x){return x.id===t.vendorId}); var overdue=t.status!=='Done'&&t.due&&t.due<TODAY; return '<div class="task '+(t.status==='Done'?'done':'')+'"><div style="flex:1;min-width:220px"><strong>'+esc(t.title)+'</strong> '+(overdue?'<span class="tag high">Overdue</span>':'')+'<div class="small muted">'+esc(v?v.name:'No vendor linked')+' · Owner: '+esc(t.owner||'Not set')+' · Due: '+fmtDate(t.due)+' · Status: '+esc(t.status)+(t.note?'<br>'+esc(t.note):'')+'</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" onclick="cycleTask(\''+t.id+'\')">'+(t.status==='Done'?'Reopen':'Mark done')+'</button><button class="btn small" onclick="openTaskModal(\''+t.id+'\')">Edit</button><button class="btn small danger" onclick="deleteTask(\''+t.id+'\')">Delete</button></div></div>'}).join('');
+}
+function cycleTask(id){ var t=state.tasks.find(function(x){return x.id===id}); t.status=t.status==='Done'?'Open':'Done'; save(); renderAll(); }
+function renderAll(){ renderStats(); renderAttention(); renderVendors(); renderTasks(); }
+/* Modals */
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function openVendorModal(id){
+ var v=id?state.vendors.find(function(x){return x.id===id}):null;
+ document.getElementById('vendorModalTitle').textContent=v?'Edit vendor':'Add vendor';
+ document.getElementById('v_id').value=v?v.id:''; document.getElementById('v_name').value=v?v.name:''; document.getElementById('v_service').value=v?v.service:''; document.getElementById('v_owner').value=v?v.owner||'':''; document.getElementById('v_contact').value=v?v.contact||'':''; document.getElementById('v_systems').value=v?v.systems||'':''; document.getElementById('v_info').value=v?v.info||'':''; document.getElementById('v_access').value=v?v.access:'Standard'; document.getElementById('v_dep').value=v?v.dependence:'Important'; document.getElementById('v_status').value=v?v.status:'Active'; document.getElementById('v_next').value=v?v.next||'':''; document.getElementById('v_renewal').value=v?v.renewal||'':''; document.getElementById('v_review').value=v?v.review||'':'';
+ document.getElementById('vendorModal').classList.add('open');
+}
+function saveVendor(e){ e.preventDefault(); var id=document.getElementById('v_id').value; var data={name:document.getElementById('v_name').value.trim(),service:document.getElementById('v_service').value.trim(),owner:document.getElementById('v_owner').value.trim(),contact:document.getElementById('v_contact').value.trim(),systems:document.getElementById('v_systems').value.trim(),info:document.getElementById('v_info').value.trim(),access:document.getElementById('v_access').value,dependence:document.getElementById('v_dep').value,status:document.getElementById('v_status').value,next:document.getElementById('v_next').value.trim(),renewal:document.getElementById('v_renewal').value,review:document.getElementById('v_review').value};
+ if(id){ var v=state.vendors.find(function(x){return x.id===id}); Object.assign(v,data); } else { var nv=Object.assign({id:uid(),answers:blankAnswers(),offboarding:OFFBOARDING.map(function(){return false})},data); state.vendors.push(nv); state.selected=nv.id; }
+ save(); closeModal('vendorModal'); renderAll(); toast('Vendor saved'); }
+function deleteVendor(id){ var v=state.vendors.find(function(x){return x.id===id}); if(!confirmDelete('Delete '+ (v?v.name:'this vendor') +'? Its review and offboarding record will be removed. Linked tasks will stay, unlinked.'))return; state.vendors=state.vendors.filter(function(x){return x.id!==id}); state.tasks.forEach(function(t){if(t.vendorId===id)t.vendorId=''}); if(state.selected===id)state.selected=state.vendors[0]?state.vendors[0].id:null; save(); renderAll(); toast('Vendor deleted'); }
+function confirmDelete(msg){ var ok=document.createElement('div'); /* Use native confirm fallback replaced by in-page: simple confirm via toast is not possible, so use a double-click pattern */ return window.__delArm===msg ? (window.__delArm=null,true) : (window.__delArm=msg, toast(msg+' — tap Delete again to confirm'), false); }
+function openTaskModal(id){
+ var sel=document.getElementById('t_vendor'); sel.innerHTML='<option value="">No vendor linked</option>'+state.vendors.map(function(v){return '<option value="'+v.id+'">'+esc(v.name)+'</option>'}).join('');
+ var t=id?state.tasks.find(function(x){return x.id===id}):null;
+ document.getElementById('taskModalTitle').textContent=t?'Edit task':'Add task';
+ document.getElementById('t_id').value=t?t.id:''; document.getElementById('t_title').value=t?t.title:''; sel.value=t?t.vendorId||'':(state.selected||''); document.getElementById('t_owner').value=t?t.owner||'':''; document.getElementById('t_due').value=t?t.due||'':''; document.getElementById('t_status').value=t?t.status:'Open'; document.getElementById('t_note').value=t?t.note||'':'';
+ document.getElementById('taskModal').classList.add('open');
+}
+function saveTask(e){ e.preventDefault(); var id=document.getElementById('t_id').value; var data={title:document.getElementById('t_title').value.trim(),vendorId:document.getElementById('t_vendor').value,owner:document.getElementById('t_owner').value.trim(),due:document.getElementById('t_due').value,status:document.getElementById('t_status').value,note:document.getElementById('t_note').value.trim()};
+ if(id){Object.assign(state.tasks.find(function(x){return x.id===id}),data)} else state.tasks.push(Object.assign({id:uid()},data));
+ save(); closeModal('taskModal'); renderAll(); toast('Task saved'); }
+function deleteTask(id){ if(window.__delArm!==id){window.__delArm=id; toast('Tap Delete again to confirm'); return} window.__delArm=null; state.tasks=state.tasks.filter(function(x){return x.id!==id}); save(); renderAll(); toast('Task deleted'); }
+function resetDemo(){ if(window.__resetArm){window.__resetArm=false; state=seed(); save(); renderAll(); toast('Demo reset to the fictional salon example');} else {window.__resetArm=true; toast('Tap “Reset demo data” again to replace your edits with the fictional example'); setTimeout(function(){window.__resetArm=false},4000);} }
+function csvCell(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'}
+function downloadCSV(name,rows){ var csv=rows.map(function(r){return r.map(csvCell).join(',')}).join('\n'); var blob=new Blob([csv],{type:'text/csv'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href)},500); }
+function exportCSV(kind){
+ if(kind==='vendors'){ var rows=[['Vendor name','Service provided','Business owner responsible','Vendor contact','Systems accessed','Information handled','Access level','Business dependence','Business exposure','Review status','Relationship status','Contract renewal date','Next security review date','Next action','Questions confirmed/NA','Questions unknown','Questions concern']];
+  state.vendors.forEach(function(v){var r=reviewInfo(v); rows.push([v.name,v.service,v.owner,v.contact,v.systems,v.info,v.access,v.dependence,exposure(v),r.label,v.status,v.renewal,v.review,v.next||nextAction(v),r.reviewed!=null?r.reviewed:'',r.unknown!=null?r.unknown:'',r.concerns!=null?r.concerns:''])});
+  downloadCSV('kavach-vendor-register.csv',rows); toast('Vendor register downloaded as CSV'); }
+ else { var rows=[['Task','Vendor','Owner','Due date','Status','Note or link']]; state.tasks.forEach(function(t){var v=state.vendors.find(function(x){return x.id===t.vendorId}); rows.push([t.title,v?v.name:'',t.owner,t.due,t.status,t.note])}); downloadCSV('kavach-follow-up-tasks.csv',rows); toast('Task list downloaded as CSV'); }
+}
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open')})});
+renderAll();
+</script>
+</body>
+</html>
